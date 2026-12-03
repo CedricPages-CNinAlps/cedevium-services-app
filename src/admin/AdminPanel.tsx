@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { X, RotateCcw, LogOut, Settings, Image, Briefcase, Activity, Gamepad2, Phone, Navigation, Shield, ImageIcon, Mail, FileText, Menu, LayoutGrid, Code2, BarChart2, Upload } from 'lucide-react';
+import { X, RotateCcw, LogOut, Settings, Image, Briefcase, Activity, Gamepad2, Phone, Navigation, Shield, ImageIcon, Mail, FileText, Menu, LayoutGrid, Code2, Search, BarChart2, Upload } from 'lucide-react';
 import { useAdminData } from '../contexts/AdminDataContext';
 import AdminLogin from './AdminLogin';
 import HeroSection from './sections/HeroSection';
@@ -16,6 +16,7 @@ import LogoSection from './sections/LogoSection';
 import PortfolioSection from './sections/PortfolioSection';
 import TechnologiesSection from './sections/TechnologiesSection';
 import TrackingSection from './sections/TrackingSection';
+import SeoSection from './sections/SeoSection';
 
 const SECTIONS = [
   { id: 'hero', label: 'Hero & Image', Icon: Image, group: 'Contenu' },
@@ -30,6 +31,7 @@ const SECTIONS = [
   { id: 'pages', label: 'Pages', Icon: FileText, group: 'Identité' },
   { id: 'assets', label: 'Médiathèque', Icon: Image, group: 'Médias' },
   { id: 'email', label: 'Email (formulaire)', Icon: Mail, group: 'Paramètres' },
+  { id: 'seo', label: 'SEO & GEO', Icon: Search, group: 'Paramètres' },
   { id: 'tracking', label: 'Tags & Analytics', Icon: BarChart2, group: 'Paramètres' },
   { id: 'security', label: 'Sécurité', Icon: Shield, group: 'Paramètres' },
 ];
@@ -39,7 +41,7 @@ const GROUPS = ['Contenu', 'Identité', 'Médias', 'Paramètres'];
 const AdminPanel: React.FC = () => {
   const { isAdminOpen, isAuthenticated, closeAdmin, logout, resetToDefaults,
     heroData, activitiesData, gamesData, contactData, headerData, footerData,
-    images, customPages, emailConfig, logoConfig, portfolioData, technologiesData, trackingConfig } = useAdminData();
+    images, customPages, emailConfig, logoConfig, portfolioData, technologiesData, seoConfig, trackingConfig } = useAdminData();
   const [activeSection, setActiveSection] = useState('hero');
   const [showResetConfirm, setShowResetConfirm] = useState(false);
   const [sidebarOpen, setSidebarOpen] = useState(false);
@@ -49,7 +51,7 @@ const AdminPanel: React.FC = () => {
   if (!isAuthenticated) return <AdminLogin />;
 
   const handleExport = () => {
-    const config = { heroData, activitiesData, gamesData, contactData, headerData, footerData, images, customPages, emailConfig, logoConfig, portfolioData, technologiesData, trackingConfig };
+    const config = { heroData, activitiesData, gamesData, contactData, headerData, footerData, images, customPages, emailConfig, logoConfig, portfolioData, technologiesData, seoConfig, trackingConfig };
     const blob = new Blob([JSON.stringify(config, null, 2)], { type: 'application/json' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
@@ -90,6 +92,7 @@ const AdminPanel: React.FC = () => {
       case 'pages': return <PagesSection />;
       case 'assets': return <AssetsSection />;
       case 'email': return <EmailSection />;
+      case 'seo': return <SeoSection />;
       case 'tracking': return <TrackingSection />;
       case 'security': return <SecuritySection />;
       default: return null;

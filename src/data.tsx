@@ -206,6 +206,45 @@ export const technologiesData = {
   ] as TechnologyItem[]
 };
 
+// Référencement : SEO classique, GEO local (géolocalisation) et GEO génératif (moteurs IA)
+export interface FaqItem {
+  question: string;
+  answer: string;
+  published?: boolean;
+}
+
+export const seoConfig = {
+  siteUrl: "https://cedevium-services.fr/",
+  title: "Cedevium Services",
+  description: "Cedevium Services — Développement Web & SaaS, Services Entreprises, Conception 3D. Solutions sur mesure pour votre entreprise.",
+  keywords: "",
+  ogImage: "https://cedevium-services.fr/logo-cedevium-services.jpg",
+  indexable: true,
+
+  businessName: "Cedevium Services",
+  businessDescription: "Votre partenaire pour le développement web, les services entreprises et la conception 3D.",
+  streetAddress: "29 chemin du Vieux Chêne",
+  postalCode: "38240",
+  locality: "Meylan",
+  region: "Isère",
+  regionCode: "FR-38",
+  country: "FR",
+  latitude: "",
+  longitude: "",
+  email: "contact@cedevium-services.fr",
+  phone: "",
+  areaServed: "France",
+  priceRange: "€€",
+  sameAs: [] as string[],
+
+  faq: [
+    { question: "Quels sont les domaines d'activité de Cedevium Services ?", answer: "Cedevium Services intervient sur trois pôles complémentaires : le Développement Web & SaaS (création et refonte de sites internet, applications web, automatisation de processus documentaires), les Services Entreprises (aide aux activités, communication, services web, animation d'événements de groupe) et la Conception 3D (aménagement professionnel de cuisines et dressings, sans activité de montage)." },
+    { question: "Cedevium Services propose-t-il un service de montage pour la conception 3D ?", answer: "Non, Cedevium Services propose uniquement l'aide à la conception 3D sur des logiciels d'aménagement professionnels (cuisine, dressing), sans activité de montage." },
+    { question: "Dans quelle zone géographique Cedevium Services intervient-il ?", answer: "Cedevium Services est basé à Meylan, en Isère, et intervient auprès de professionnels et de particuliers sur l'ensemble de la France." },
+    { question: "Comment contacter Cedevium Services ?", answer: "Cedevium Services est joignable par email à contact@cedevium-services.fr ou via le formulaire de contact disponible sur le site cedevium-services.fr." },
+  ] as FaqItem[],
+};
+
 // Configuration du suivi analytique
 export const trackingConfig = {
   googleTagId: "",
@@ -525,6 +564,7 @@ const cedeviumData = {
   siteConfig,
   portfolioData,
   technologiesData,
+  seoConfig,
   trackingConfig,
 };
 export default cedeviumData;

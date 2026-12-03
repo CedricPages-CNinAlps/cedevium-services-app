@@ -10,6 +10,7 @@ import {
   images as defaultImages,
   portfolioData as defaultPortfolioData,
   technologiesData as defaultTechnologiesData,
+  seoConfig as defaultSeoConfig,
   trackingConfig as defaultTrackingConfig,
   PortfolioItem,
 } from '../data';
@@ -34,6 +35,7 @@ export type FooterData = typeof defaultFooterData;
 export type ImagesData = typeof defaultImages;
 export type PortfolioData = typeof defaultPortfolioData;
 export type TechnologiesData = typeof defaultTechnologiesData;
+export type SeoConfig = typeof defaultSeoConfig;
 export type TrackingConfig = typeof defaultTrackingConfig;
 export type { PortfolioItem };
 
@@ -104,6 +106,7 @@ interface AdminState {
   logoConfig: LogoConfig;
   portfolioData: PortfolioData;
   technologiesData: TechnologiesData;
+  seoConfig: SeoConfig;
   trackingConfig: TrackingConfig;
   passwordHash: string;
 }
@@ -130,6 +133,7 @@ interface AdminDataContextType extends AdminState {
   updateLogoConfig: (config: LogoConfig) => void;
   updatePortfolioData: (data: PortfolioData) => void;
   updateTechnologiesData: (data: TechnologiesData) => void;
+  updateSeoConfig: (config: SeoConfig) => void;
   updateTrackingConfig: (config: TrackingConfig) => void;
   setPrefilledSubject: (subject: string) => void;
   addPage: (page: Omit<CustomPage, 'id' | 'createdAt'>) => void;
@@ -153,6 +157,7 @@ const defaultAdminState: AdminState = {
   logoConfig: defaultLogoConfig,
   portfolioData: defaultPortfolioConfig,
   technologiesData: defaultTechnologiesData,
+  seoConfig: defaultSeoConfig,
   trackingConfig: defaultTracking,
   passwordHash: DEFAULT_PASSWORD_HASH,
 };
@@ -183,6 +188,7 @@ function mergeState(base: AdminState, parsed: any): AdminState {
     emailConfig: { ...defaultEmailConfig, ...(parsed.emailConfig || {}) },
     logoConfig: { ...defaultLogoConfig, ...(parsed.logoConfig || {}) },
     portfolioData: { ...defaultPortfolioConfig, ...(parsed.portfolioData || {}) },
+    seoConfig: { ...defaultSeoConfig, ...(parsed.seoConfig || {}) },
     trackingConfig: {
       ...defaultTracking,
       ...(parsed.trackingConfig || {}),
@@ -404,6 +410,7 @@ export function AdminDataProvider({ children }: { children: ReactNode }) {
       updateLogoConfig: (v) => update('logoConfig', v),
       updatePortfolioData: (v) => update('portfolioData', v),
       updateTechnologiesData: (v) => update('technologiesData', v),
+      updateSeoConfig: (v) => update('seoConfig', v),
       updateTrackingConfig: (v) => update('trackingConfig', v),
       setPrefilledSubject,
       addPage,

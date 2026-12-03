@@ -11,6 +11,7 @@ import Contact from './components/Contact';
 import Footer from './components/Footer';
 import CustomPage from './components/CustomPage';
 import AdminPanel from './admin/AdminPanel';
+import SeoTags from './components/SeoTags';
 import TrackingTags from './components/TrackingTags';
 import ScrollToTop from './components/ScrollToTop';
 import SmoothScroll from './animations/SmoothScroll';
@@ -39,6 +40,7 @@ function AppContent() {
   if (pageSlug) {
     return (
       <>
+        <SeoTags />
         <CustomPage slug={pageSlug} />
         <AdminPanel />
       </>
@@ -60,6 +62,7 @@ function AppContent() {
       <Contact />
       <Footer />
       <AdminPanel />
+      <SeoTags />
       <TrackingTags />
       <ScrollToTop />
     </div>
