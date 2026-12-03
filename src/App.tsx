@@ -5,6 +5,7 @@ import Hero from './components/Hero';
 import Services from './components/Services';
 import Activities from './components/Activities';
 import Portfolio from './components/Portfolio';
+import Technologies from './components/Technologies';
 import Games from './components/Games';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
@@ -54,6 +55,7 @@ function AppContent() {
       <Activities />
       <Services />
       <Portfolio />
+      <Technologies />
       <Games />
       <Contact />
       <Footer />

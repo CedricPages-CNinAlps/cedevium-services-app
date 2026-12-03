@@ -9,6 +9,7 @@ import {
   footerData as defaultFooterData,
   images as defaultImages,
   portfolioData as defaultPortfolioData,
+  technologiesData as defaultTechnologiesData,
   trackingConfig as defaultTrackingConfig,
   PortfolioItem,
 } from '../data';
@@ -32,6 +33,7 @@ export type HeaderData = typeof defaultHeaderData;
 export type FooterData = typeof defaultFooterData;
 export type ImagesData = typeof defaultImages;
 export type PortfolioData = typeof defaultPortfolioData;
+export type TechnologiesData = typeof defaultTechnologiesData;
 export type TrackingConfig = typeof defaultTrackingConfig;
 export type { PortfolioItem };
 
@@ -101,6 +103,7 @@ interface AdminState {
   emailConfig: EmailConfig;
   logoConfig: LogoConfig;
   portfolioData: PortfolioData;
+  technologiesData: TechnologiesData;
   trackingConfig: TrackingConfig;
   passwordHash: string;
 }
@@ -126,6 +129,7 @@ interface AdminDataContextType extends AdminState {
   updateEmailConfig: (config: EmailConfig) => void;
   updateLogoConfig: (config: LogoConfig) => void;
   updatePortfolioData: (data: PortfolioData) => void;
+  updateTechnologiesData: (data: TechnologiesData) => void;
   updateTrackingConfig: (config: TrackingConfig) => void;
   setPrefilledSubject: (subject: string) => void;
   addPage: (page: Omit<CustomPage, 'id' | 'createdAt'>) => void;
@@ -148,6 +152,7 @@ const defaultAdminState: AdminState = {
   emailConfig: defaultEmailConfig,
   logoConfig: defaultLogoConfig,
   portfolioData: defaultPortfolioConfig,
+  technologiesData: defaultTechnologiesData,
   trackingConfig: defaultTracking,
   passwordHash: DEFAULT_PASSWORD_HASH,
 };
@@ -398,6 +403,7 @@ export function AdminDataProvider({ children }: { children: ReactNode }) {
       updateEmailConfig: (v) => update('emailConfig', v),
       updateLogoConfig: (v) => update('logoConfig', v),
       updatePortfolioData: (v) => update('portfolioData', v),
+      updateTechnologiesData: (v) => update('technologiesData', v),
       updateTrackingConfig: (v) => update('trackingConfig', v),
       setPrefilledSubject,
       addPage,

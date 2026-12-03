@@ -198,7 +198,14 @@
 }
 .link-underline:hover { background-size: 100% 1px; }
 
+/* Bandeau de logos qui défile en boucle (liste dupliquée, on translate de -50 %) */
+.marquee-track { animation: marquee 40s linear infinite; }
+.marquee:hover .marquee-track, .marquee:focus-within .marquee-track { animation-play-state: paused; }
+@keyframes marquee { to { transform: translateX(-50%); } }
+
 @media (prefers-reduced-motion: reduce) {
+  .marquee-track { animation: none; flex-wrap: wrap; justify-content: center; width: 100%; }
+  .marquee-track [aria-hidden="true"] { display: none; }
   .hero-kenburns, .hero-scroll-line, .float-slow, .spin-very-slow, .hero-waves use,
   .animated-border::before { animation: none; }
   .hero-progress { animation: none; width: 100%; }
