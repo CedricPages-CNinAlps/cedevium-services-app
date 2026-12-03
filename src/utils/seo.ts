@@ -17,6 +17,7 @@ export function buildJsonLd(seo: SeoConfig, activities: ActivitiesData['activiti
   const hasGeo = seo.latitude && seo.longitude;
   const sameAs = seo.sameAs.filter(Boolean);
   const faq = seo.faq.filter(f => published(f) && f.question && f.answer);
+  const sections = (seo.sections || []).filter(s => published(s) && s.anchor && s.name);
 
   const graph: object[] = [
     {
@@ -37,6 +38,26 @@ export function buildJsonLd(seo: SeoConfig, activities: ActivitiesData['activiti
       },
     },
     { '@type': 'WebSite', '@id': `${url}#website`, url, name: seo.businessName, inLanguage: 'fr-FR', publisher: { '@id': orgId } },
+    {
+      '@type': 'WebPage',
+      '@id': `${url}#webpage`,
+      url,
+      name: seo.title,
+      description: seo.description,
+      inLanguage: 'fr-FR',
+      isPartOf: { '@id': `${url}#website` },
+      about: { '@id': orgId },
+      // Les ancres ne sont pas indexées séparément : on les décrit comme parties de la page
+      ...(sections.length ? {
+        hasPart: sections.map(s => ({
+          '@type': 'WebPageElement',
+          '@id': `${url}#${s.anchor}`,
+          url: `${url}#${s.anchor}`,
+          name: s.name,
+          description: s.description || undefined,
+        })),
+      } : {}),
+    },
     {
       '@type': 'ProfessionalService',
       '@id': `${url}#business`,

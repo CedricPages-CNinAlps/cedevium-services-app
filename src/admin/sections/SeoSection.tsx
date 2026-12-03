@@ -1,10 +1,15 @@
 import React, { useState } from 'react';
 import { Plus, Trash2 } from 'lucide-react';
 import { useAdminData, SeoConfig } from '../../contexts/AdminDataContext';
-import { FormField, FormTextarea, SectionCard, SaveButton, ToggleField, StringListEditor } from '../AdminComponents';
+import { FormField, FormTextarea, FormSelect, SectionCard, SaveButton, ToggleField, StringListEditor } from '../AdminComponents';
 import { SortableItem, DragSortContext, DragEndEvent, arrayMove } from '../SortableItem';
 
 type Faq = SeoConfig['faq'][number];
+type Section = SeoConfig['sections'][number];
+
+// Ancres réellement présentes sur la page d'accueil (attribut id des <section>)
+const ANCHORS = ['home', 'activities', 'services', 'portfolio', 'technologies', 'games', 'contact']
+  .map(a => ({ value: a, label: `#${a}` }));
 
 const SeoSection: React.FC = () => {
   const { seoConfig, updateSeoConfig } = useAdminData();
@@ -20,10 +25,13 @@ const SeoSection: React.FC = () => {
   const updateFaq = (index: number, patch: Partial<Faq>) =>
     update('faq', local.faq.map((f, i) => (i === index ? { ...f, ...patch } : f)));
 
-  // Les questions n'ont pas d'id : l'index sert d'identifiant de glisser-déposer
-  const handleDragEnd = ({ active, over }: DragEndEvent) => {
+  const updateSection = (index: number, patch: Partial<Section>) =>
+    update('sections', local.sections.map((s, i) => (i === index ? { ...s, ...patch } : s)));
+
+  // Les lignes n'ont pas d'id : l'index sert d'identifiant de glisser-déposer
+  const reorder = (key: 'faq' | 'sections') => ({ active, over }: DragEndEvent) => {
     if (!over || active.id === over.id) return;
-    update('faq', arrayMove(local.faq, Number(active.id), Number(over.id)));
+    update(key, arrayMove(local[key] as any[], Number(active.id), Number(over.id)) as never);
   };
 
   const handleSave = () => {
@@ -77,12 +85,46 @@ const SeoSection: React.FC = () => {
         </div>
       </SectionCard>
 
+      <SectionCard title="Sections de la page (ancres #)" defaultOpen={false}>
+        <p className="text-xs text-gray-400 mb-3">
+          Google n'indexe pas les ancres comme des pages distinctes : chaque section est décrite dans les données
+          structurées (WebPageElement, URL <code>site/#ancre</code>) pour l'aider, ainsi que les IA, à comprendre et citer la bonne partie du site.
+        </p>
+        <DragSortContext onDragEnd={reorder('sections')}>
+          {local.sections.map((sec, index) => (
+            <SortableItem key={index} id={String(index)}>
+              {(dragHandle) => (
+                <SectionCard title={`#${sec.anchor} — ${sec.name}`} defaultOpen={false} dragHandle={dragHandle}
+                  published={sec.published} onTogglePublish={() => updateSection(index, { published: sec.published === false })}>
+                  <div className="space-y-4">
+                    <div className="flex justify-end">
+                      <button type="button" onClick={() => update('sections', local.sections.filter((_, i) => i !== index))}
+                        className="flex items-center gap-1 text-xs text-red-400 hover:text-red-600">
+                        <Trash2 size={14} /> Supprimer
+                      </button>
+                    </div>
+                    <FormSelect label="Ancre" value={sec.anchor} onChange={(v) => updateSection(index, { anchor: v })} options={ANCHORS} />
+                    <FormField label="Nom de la section" value={sec.name} onChange={(v) => updateSection(index, { name: v })} />
+                    <FormTextarea label="Description (1 à 2 phrases)" value={sec.description}
+                      onChange={(v) => updateSection(index, { description: v })} rows={2} />
+                  </div>
+                </SectionCard>
+              )}
+            </SortableItem>
+          ))}
+        </DragSortContext>
+        <button type="button" onClick={() => update('sections', [...local.sections, { anchor: 'home', name: '', description: '' }])}
+          className="w-full flex items-center justify-center gap-2 py-3 border-2 border-dashed border-gray-300 rounded-xl text-sm text-gray-500 hover:border-[#DC582A] hover:text-[#DC582A] transition-colors">
+          <Plus size={18} /> Ajouter une section
+        </button>
+      </SectionCard>
+
       <SectionCard title="FAQ (GEO — moteurs de réponse IA)" defaultOpen={false}>
         <p className="text-xs text-gray-400 mb-3">
           Publiée en données structurées FAQPage. Des questions/réponses courtes et factuelles aident Google et les IA
           (ChatGPT, Perplexity, Gemini) à citer le site. Les offres sont générées automatiquement depuis les activités.
         </p>
-        <DragSortContext onDragEnd={handleDragEnd}>
+        <DragSortContext onDragEnd={reorder('faq')}>
           {local.faq.map((f, index) => (
             <SortableItem key={index} id={String(index)}>
               {(dragHandle) => (

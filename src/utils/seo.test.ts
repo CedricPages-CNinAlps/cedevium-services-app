@@ -14,3 +14,10 @@ test('buildJsonLd: offres depuis les activités publiées, FAQ et géo optionnel
   expect(withFaq['@graph'].find((n: any) => n['@type'] === 'FAQPage').mainEntity).toHaveLength(seoConfig.faq.length);
   expect(withFaq['@graph'].find((n: any) => n['@type'] === 'ProfessionalService').geo).toBeUndefined();
 });
+
+test('buildJsonLd: sections publiées en WebPageElement avec URL #ancre', () => {
+  const sections = [{ anchor: 'portfolio', name: 'Réalisations', description: 'd' }, { anchor: 'games', name: 'Jeux', description: '', published: false }];
+  const ld: any = buildJsonLd({ ...seoConfig, siteUrl: 'https://x.fr/', sections }, activitiesData.activities);
+  const page = ld['@graph'].find((n: any) => n['@type'] === 'WebPage');
+  expect(page.hasPart).toEqual([{ '@type': 'WebPageElement', '@id': 'https://x.fr/#portfolio', url: 'https://x.fr/#portfolio', name: 'Réalisations', description: 'd' }]);
+});

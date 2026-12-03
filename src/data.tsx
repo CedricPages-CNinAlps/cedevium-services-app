@@ -213,6 +213,14 @@ export interface FaqItem {
   published?: boolean;
 }
 
+// Section de la page décrite pour les moteurs (URL https://site/#ancre)
+export interface SeoSectionItem {
+  anchor: string;
+  name: string;
+  description: string;
+  published?: boolean;
+}
+
 export const seoConfig = {
   siteUrl: "https://cedevium-services.fr/",
   title: "Cedevium Services",
@@ -243,6 +251,16 @@ export const seoConfig = {
     { question: "Dans quelle zone géographique Cedevium Services intervient-il ?", answer: "Cedevium Services est basé à Meylan, en Isère, et intervient auprès de professionnels et de particuliers sur l'ensemble de la France." },
     { question: "Comment contacter Cedevium Services ?", answer: "Cedevium Services est joignable par email à contact@cedevium-services.fr ou via le formulaire de contact disponible sur le site cedevium-services.fr." },
   ] as FaqItem[],
+
+  sections: [
+    { anchor: "home", name: "Accueil", description: "Cedevium Services : développement web & SaaS, services aux entreprises et conception 3D, basé à Meylan (Isère)." },
+    { anchor: "activities", name: "Nos activités", description: "Les trois pôles d'expertise : Développement Web & SaaS, Services Entreprises et Conception 3D." },
+    { anchor: "services", name: "Nos services", description: "Le détail des prestations proposées aux professionnels et aux particuliers." },
+    { anchor: "portfolio", name: "Nos réalisations", description: "Exemples de sites et d'applications web réalisés pour nos clients." },
+    { anchor: "technologies", name: "Technologies", description: "Les technologies utilisées : Laravel, PHP, React, Vue.js, TypeScript, Tailwind CSS, MySQL, Docker..." },
+    { anchor: "games", name: "Nos jeux", description: "Jeux et animations de team building pour les événements d'entreprise." },
+    { anchor: "contact", name: "Contact", description: "Formulaire de contact et coordonnées de Cedevium Services." },
+  ] as SeoSectionItem[],
 };
 
 // Configuration du suivi analytique
