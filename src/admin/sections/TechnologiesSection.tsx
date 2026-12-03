@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Plus, Trash2 } from 'lucide-react';
 import { useAdminData, TechnologiesData } from '../../contexts/AdminDataContext';
 import { FormField, SectionCard, SaveButton } from '../AdminComponents';
+import { SortableItem, DragSortContext, DragEndEvent, arrayMove } from '../SortableItem';
 
 type Item = TechnologiesData['items'][number];
 
@@ -12,6 +13,12 @@ const TechnologiesSection: React.FC = () => {
 
   const updateItem = (index: number, patch: Partial<Item>) =>
     setLocal(prev => ({ ...prev, items: prev.items.map((it, i) => (i === index ? { ...it, ...patch } : it)) }));
+
+  // Les éléments n'ont pas d'id : l'index sert d'identifiant de glisser-déposer
+  const handleDragEnd = ({ active, over }: DragEndEvent) => {
+    if (!over || active.id === over.id) return;
+    setLocal(prev => ({ ...prev, items: arrayMove(prev.items, Number(active.id), Number(over.id)) }));
+  };
 
   const handleSave = () => {
     updateTechnologiesData(local);
@@ -30,8 +37,11 @@ const TechnologiesSection: React.FC = () => {
         </div>
       </SectionCard>
 
+      <DragSortContext onDragEnd={handleDragEnd}>
       {local.items.map((item, index) => (
-        <SectionCard key={index} title={`${index + 1} — ${item.name}`}
+        <SortableItem key={index} id={String(index)}>
+          {(dragHandle) => (
+        <SectionCard title={`${index + 1} — ${item.name}`} defaultOpen={index === 0} dragHandle={dragHandle}
           published={item.published} onTogglePublish={() => updateItem(index, { published: item.published === false })}>
           <div className="space-y-4">
             <div className="flex justify-end">
@@ -50,7 +60,10 @@ const TechnologiesSection: React.FC = () => {
             <FormField label="Texte alternatif" value={item.alt} onChange={(v) => updateItem(index, { alt: v })} />
           </div>
         </SectionCard>
+          )}
+        </SortableItem>
       ))}
+      </DragSortContext>
 
       <button type="button" onClick={() => setLocal(prev => ({ ...prev, items: [...prev.items, { name: 'Nouvelle technologie', logo: '', alt: '' }] }))}
         className="w-full flex items-center justify-center gap-2 py-3 border-2 border-dashed border-gray-300 rounded-xl text-sm text-gray-500 hover:border-[#DC582A] hover:text-[#DC582A] transition-colors">
